@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
   return Response.json(card, {
     headers: {
       "Cache-Control": "public, max-age=300",
-      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Origin": process.env.ALLOWED_ORIGINS || "*",
     },
   });
 }

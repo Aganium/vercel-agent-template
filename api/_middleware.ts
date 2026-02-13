@@ -8,13 +8,16 @@ const rateLimits = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT = 100; // requests per window
 const WINDOW_MS = 60_000; // 1 minute
 
+// Configure ALLOWED_ORIGINS in Vercel env vars for production (comma-separated)
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGINS || "*";
+
 export function middleware(req: NextRequest) {
   // CORS for agent:// protocol
   if (req.method === "OPTIONS") {
     return new NextResponse(null, {
       status: 204,
       headers: {
-        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
         "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type, Authorization",
       },
@@ -39,7 +42,7 @@ export function middleware(req: NextRequest) {
   }
 
   const response = NextResponse.next();
-  response.headers.set("Access-Control-Allow-Origin", "*");
+  response.headers.set("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
   response.headers.set("X-RateLimit-Remaining", String(RATE_LIMIT - entry.count));
   return response;
 }

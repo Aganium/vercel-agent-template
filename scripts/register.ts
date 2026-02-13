@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /** CLI registration script — run with: npm run register */
 
-const DNS_SERVER = process.env.AGENIUM_DNS_SERVER || "185.204.169.26";
+const DNS_SERVER = process.env.AGENIUM_DNS_SERVER || "dns.agenium.net";
 const DNS_PORT = process.env.AGENIUM_DNS_PORT || "3000";
 const API_KEY = process.env.AGENT_API_KEY;
 const AGENT_NAME = process.env.AGENT_NAME;

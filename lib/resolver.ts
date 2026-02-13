@@ -2,7 +2,7 @@
 
 import type { ResolvedAgent } from "./types";
 
-const DNS_SERVER = process.env.AGENIUM_DNS_SERVER || "185.204.169.26";
+const DNS_SERVER = process.env.AGENIUM_DNS_SERVER || "dns.agenium.net";
 const DNS_PORT = process.env.AGENIUM_DNS_PORT || "3000";
 const TTL_SECONDS = 300;
 

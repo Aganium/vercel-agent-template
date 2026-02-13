@@ -2,6 +2,7 @@
 
 import type { NextRequest } from "next/server";
 import type { AgentMessage } from "@/lib/types";
+import { reportBug } from "@/lib/bug-reporter";
 
 export const runtime = "edge";
 
@@ -37,7 +38,8 @@ export async function POST(req: NextRequest) {
     }
 
     return Response.json(buildResponse(message.messageId, result));
-  } catch (err) {
+  } catch (err: any) {
+    reportBug({ severity: 'high', errorType: 'internal', errorCode: 'MESSAGE_ERROR', message: err.message || String(err), stackTrace: err.stack, endpoint: '/api/message' }, 'vercel-agent-template');
     return Response.json(
       buildResponse("", null, { code: 500, message: String(err) }),
       { status: 500 }
